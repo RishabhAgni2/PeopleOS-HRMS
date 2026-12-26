@@ -1,0 +1,44 @@
+.push-card {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-bottom: 11px;
+  padding: 11px 12px;
+  border: 1px solid #e9eceb;
+  border-radius: 10px;
+  background: #fbfcfb;
+}
+
+.push-card-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #347258;
+  font-size: 11px;
+}
+
+.push-card > small {
+  color: #828b86;
+  font-size: 9px;
+  line-height: 1.45;
+}
+
+.push-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.push-card-actions button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #36725a;
+  font-size: 9px;
+  font-weight: 600;
+}
+
+.push-card-actions button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
