@@ -1,0 +1,42 @@
+.helpdesk-workspace{display:grid;gap:14px}
+.helpdesk-form{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px;padding:17px 19px}
+.helpdesk-form label,.helpdesk-reply label,.helpdesk-conversation-heading label{display:grid;gap:6px;color:#58645d;font-size:10px;font-weight:600}
+.helpdesk-form input,.helpdesk-form select,.helpdesk-form textarea,.helpdesk-reply textarea,.helpdesk-list-heading select,.helpdesk-conversation-heading select{width:100%;min-width:0;border:1px solid #e1e7e3;border-radius:6px;background:#fff;padding:9px 10px;color:#344039;font:inherit}
+.helpdesk-form textarea,.helpdesk-reply textarea{resize:vertical}
+.helpdesk-wide{grid-column:1/-1}
+.helpdesk-form .form-actions{margin:0}
+.helpdesk-form .form-actions button,.helpdesk-reply button{display:inline-flex;align-items:center;gap:6px}
+.helpdesk-layout{display:grid;grid-template-columns:minmax(270px,.85fr) minmax(360px,1.4fr);align-items:start;gap:14px}
+.helpdesk-list{min-width:0}
+.helpdesk-list-heading{align-items:center;gap:12px}
+.helpdesk-list-heading label{display:flex;align-items:center;gap:7px;color:#657168;font-size:10px}
+.helpdesk-list-heading select,.helpdesk-conversation-heading select{width:auto;padding:7px 9px}
+.helpdesk-ticket-list{display:grid}
+.helpdesk-ticket{display:grid;gap:5px;width:100%;padding:12px 16px;border:0;border-top:1px solid #edf0ee;background:#fff;text-align:left;color:#59655e}
+.helpdesk-ticket:hover,.helpdesk-ticket.selected{background:#f4f8f5}
+.helpdesk-ticket-title{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#28332d;font-size:11px}
+.helpdesk-ticket-title b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.helpdesk-ticket>small{font-size:9px;color:#7b867f}
+.helpdesk-priority{text-transform:capitalize}
+.helpdesk-conversation{min-height:300px;overflow:hidden}
+.helpdesk-empty{display:grid;justify-items:center;gap:8px;padding:55px 15px;color:#758078}
+.helpdesk-empty b{color:#3d4942;font-size:12px}
+.helpdesk-empty small{font-size:10px}
+.helpdesk-conversation-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:16px 18px;border-bottom:1px solid #edf0ee}
+.helpdesk-conversation-heading h3{margin:9px 0 4px;color:#28332d;font-size:14px}
+.helpdesk-conversation-heading p{margin:0;color:#7b867f;font-size:9px;text-transform:capitalize}
+.helpdesk-conversation-heading>button{white-space:nowrap}
+.helpdesk-messages{display:grid;gap:10px;max-height:430px;overflow:auto;padding:14px 18px}
+.helpdesk-message{max-width:90%;padding:10px 12px;border:1px solid #e8ece9;border-radius:8px;background:#fafbfa}
+.helpdesk-message.employee-message{justify-self:end;border-color:#d7e6dc;background:#f0f7f2}
+.helpdesk-message>div{display:flex;justify-content:space-between;gap:10px;color:#45534a;font-size:9px}
+.helpdesk-message time{color:#929b95;font-size:8px}
+.helpdesk-message p{margin:7px 0 0;color:#46524a;font-size:10px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
+.helpdesk-reply{display:grid;gap:8px;padding:13px 18px;border-top:1px solid #edf0ee}
+.helpdesk-reply textarea{min-height:72px}
+.helpdesk-reply button{justify-self:end}
+.helpdesk-closed-note{margin:0;padding:12px 18px;border-top:1px solid #edf0ee;color:#7b867f;font-size:10px}
+.helpdesk-workspace .pagination{display:flex;align-items:center;justify-content:flex-end;gap:12px;padding:12px 16px;border-top:1px solid #edf0ee;color:#69756d;font-size:10px}
+.helpdesk-workspace .pagination button{display:inline-flex;align-items:center;gap:4px}
+@media(max-width:900px){.helpdesk-layout{grid-template-columns:1fr}.helpdesk-conversation-heading{flex-wrap:wrap}}
+@media(max-width:520px){.helpdesk-form{grid-template-columns:1fr}.helpdesk-wide{grid-column:auto}.helpdesk-list-heading{align-items:flex-start;flex-direction:column}.helpdesk-list-heading label{width:100%;justify-content:space-between}.helpdesk-conversation-heading{align-items:flex-start;flex-direction:column}.helpdesk-conversation-heading>button{white-space:normal}.helpdesk-message{max-width:100%}}
