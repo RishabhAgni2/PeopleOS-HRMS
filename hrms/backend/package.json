@@ -1,0 +1,29 @@
+{
+  "name": "peopleos-api",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "prisma:generate": "prisma generate",
+    "prisma:migrate": "prisma migrate deploy",
+    "prisma:dev": "prisma migrate dev",
+    "prisma:seed": "node prisma/seed.js",
+    "jobs:daily-maintenance": "node src/jobs/runDailyMaintenance.js",
+    "jobs:leave-accrual": "node src/jobs/runDailyMaintenance.js",
+    "jobs:dispatch-push": "node src/jobs/runPushDelivery.js",
+    "jobs:dispatch-audit": "node src/jobs/runAuditDelivery.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.2.1",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "firebase-admin": "^13.0.2",
+    "helmet": "^8.0.0",
+    "mongoose": "^8.9.5",
+    "prisma": "^6.2.1"
+  }
+}

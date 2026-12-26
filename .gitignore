@@ -1,0 +1,18 @@
+# Environment files may contain database, Firebase, or service credentials.
+**/.env
+**/.env.*
+!**/.env.example
+
+# Local dependencies and generated output.
+**/node_modules/
+**/dist/
+**/coverage/
+**/.vercel/
+**/playwright-report/
+**/test-results/
+*.log
+
+# Local-only database files and private key material.
+**/.local-postgres/
+*.pem
+*service-account*.json

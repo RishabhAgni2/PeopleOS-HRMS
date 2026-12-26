@@ -1,0 +1,28 @@
+services:
+  - type: web
+    name: peopleos-api
+    runtime: node
+    plan: free
+    rootDir: hrms/backend
+    buildCommand: npm ci && npm run prisma:generate
+    startCommand: npm start
+    healthCheckPath: /api/ready
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: AUTH_DEV_BYPASS
+        value: "false"
+      - key: MAX_PUNCH_ACCURACY_METERS
+        value: "100"
+      - key: DATABASE_URL
+        sync: false
+      - key: DIRECT_URL
+        sync: false
+      - key: MONGODB_URI
+        sync: false
+      - key: FIREBASE_PROJECT_ID
+        sync: false
+      - key: FIREBASE_SERVICE_ACCOUNT_JSON
+        sync: false
+      - key: FRONTEND_ORIGIN
+        sync: false

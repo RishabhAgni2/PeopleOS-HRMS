@@ -1,0 +1,78 @@
+name: PeopleOS CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: peopleos-ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend:
+    name: Backend tests and migrations
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: peopleos
+          POSTGRES_PASSWORD: peopleos_test
+          POSTGRES_DB: peopleos_ci
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U peopleos -d peopleos_ci"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    defaults:
+      run:
+        working-directory: hrms/backend
+    env:
+      DATABASE_URL: postgresql://peopleos:peopleos_test@localhost:5432/peopleos_ci?schema=public
+      DIRECT_URL: postgresql://peopleos:peopleos_test@localhost:5432/peopleos_ci?schema=public
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: hrms/backend/package-lock.json
+      - name: Install backend dependencies
+        run: npm ci
+      - name: Generate Prisma Client
+        run: npm run prisma:generate
+      - name: Validate Prisma schema
+        run: npx prisma validate
+      - name: Apply migrations to disposable CI PostgreSQL
+        run: npm run prisma:migrate
+      - name: Verify migration history
+        run: npx prisma migrate status
+      - name: Run backend tests
+        run: npm test
+
+  frontend:
+    name: Frontend production build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: hrms/frontend
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: hrms/frontend/package-lock.json
+      - name: Install frontend dependencies
+        run: npm ci
+      - name: Build frontend
+        run: npm run build
